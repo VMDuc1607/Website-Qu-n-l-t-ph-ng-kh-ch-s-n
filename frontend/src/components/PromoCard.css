@@ -1,0 +1,84 @@
+.promo-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.promo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.promo-card__image {
+  height: 200px;
+  overflow: hidden;
+}
+
+.promo-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.promo-card:hover .promo-card__image img { transform: scale(1.05); }
+
+.promo-card__body { padding: 20px; }
+
+.promo-card__tag {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--accent-light);
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.promo-card__body h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.promo-card__body p {
+  font-size: 0.85rem;
+  color: var(--gray-500);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.promo-card__price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.promo-card__old-price {
+  font-size: 0.85rem;
+  color: var(--gray-400);
+  text-decoration: line-through;
+}
+
+.promo-card__new-price {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--danger);
+}
+
+.promo-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.promo-card__link:hover { gap: 10px; }

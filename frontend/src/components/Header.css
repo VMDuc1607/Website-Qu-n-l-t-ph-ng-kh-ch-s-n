@@ -1,0 +1,147 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--gray-200);
+  transition: var(--transition);
+}
+
+.header.scrolled {
+  box-shadow: var(--shadow-md);
+}
+
+.header__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.header__logo i {
+  font-size: 1.6rem;
+}
+
+.header__menu {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.header__menu a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-600);
+  padding: 8px 0;
+  position: relative;
+}
+
+.header__menu a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: var(--transition);
+}
+
+.header__menu a:hover,
+.header__menu a.active {
+  color: var(--primary);
+}
+
+.header__menu a:hover::after,
+.header__menu a.active::after {
+  width: 100%;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header__actions .btn {
+  padding: 8px 20px;
+  font-size: 13px;
+}
+
+.header__user {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-700);
+  padding: 8px 12px;
+  background: var(--gray-100);
+  border-radius: var(--radius);
+}
+
+.header__user i {
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+
+.header__toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  color: var(--gray-700);
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .header__nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .header__nav.open {
+    display: block;
+  }
+
+  .header__nav.open .header__menu {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .header__nav.open .header__menu a {
+    padding: 12px 0;
+    display: block;
+  }
+
+  .header__toggle {
+    display: block;
+  }
+
+  .header__actions .btn {
+    display: none;
+  }
+
+  .header__user {
+    display: none;
+  }
+}

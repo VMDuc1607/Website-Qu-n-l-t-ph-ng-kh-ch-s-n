@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eHotel.vn - Đặt phòng khách sạn trực tuyến giá tốt nhất</title>
+    <meta name="description" content="eHotel.vn - Đặt phòng khách sạn trực tuyến với giá tốt nhất tại Việt Nam. Hơn 10,000 khách sạn, resort, homestay trên toàn quốc.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans:wght@300;400;500;600;700;800&subset=vietnamese&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header__wrapper">
+                <a href="/" class="header__logo">
+                    <i class="fas fa-hotel"></i>
+                    <span>eHotel.vn</span>
+                </a>
+                <nav class="header__nav">
+                    <ul class="header__menu">
+                        <li><a href="#" class="active">Trang chủ</a></li>
+                        <li><a href="#">Khách sạn</a></li>
+                        <li><a href="#">Khuyến mãi</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </nav>
+                <div class="header__actions">
+                    <a href="#" class="btn btn--outline">Đăng nhập</a>
+                    <a href="#" class="btn btn--primary">Đăng ký</a>
+                    <button class="header__toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero__slider" id="heroSlider">
+            <div class="hero__slide active" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600')">
+                <div class="container">
+                    <div class="hero__content">
+                        <h1>Khám phá kỳ nghỉ tuyệt vời</h1>
+                        <p>Đặt phòng khách sạn với giá tốt nhất tại hơn 10,000 điểm đến trên toàn quốc</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero__slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1600')">
+                <div class="container">
+                    <div class="hero__content">
+                        <h1>Trải nghiệm đẳng cấp</h1>
+                        <p>Hơn 5,000 khách sạn 5 sao với dịch vụ cao cấp đang chờ đón bạn</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero__slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600')">
+                <div class="container">
+                    <div class="hero__content">
+                        <h1>Tiết kiệm hơn với eHotel</h1>
+                        <p>Giảm đến 50% cho các đặt phòng sớm. Ưu đãi độc quyền mỗi ngày</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero__dots" id="heroDots"></div>
+        </div>
+
+        <!-- SEARCH FORM -->
+        <div class="search-box">
+            <div class="container">
+                <form class="search-form" id="searchForm">
+                    <div class="search-form__group">
+                        <label><i class="fas fa-map-marker-alt"></i> Điểm đến</label>
+                        <input type="text" placeholder="Nhập thành phố, khách sạn..." id="destination">
+                    </div>
+                    <div class="search-form__group">
+                        <label><i class="fas fa-calendar-check"></i> Nhận phòng</label>
+                        <input type="date" id="checkin">
+                    </div>
+                    <div class="search-form__group">
+                        <label><i class="fas fa-calendar-times"></i> Trả phòng</label>
+                        <input type="date" id="checkout">
+                    </div>
+                    <div class="search-form__group">
+                        <label><i class="fas fa-users"></i> Khách</label>
+                        <div class="guest-selector" id="guestSelector">
+                            <button type="button" onclick="toggleGuestDropdown()">
+                                <span id="guestDisplay">2 người lớn, 0 trẻ em</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="guest-dropdown" id="guestDropdown">
+                                <div class="guest-row">
+                                    <span>Người lớn</span>
+                                    <div class="guest-controls">
+                                        <button type="button" onclick="updateGuest('adults', -1)" id="adultsMinus">-</button>
+                                        <span id="adultsCount">2</span>
+                                        <button type="button" onclick="updateGuest('adults', 1)" id="adultsPlus">+</button>
+                                    </div>
+                                </div>
+                                <div class="guest-row">
+                                    <span>Trẻ em</span>
+                                    <div class="guest-controls">
+                                        <button type="button" onclick="updateGuest('children', -1)" id="childrenMinus">-</button>
+                                        <span id="childrenCount">0</span>
+                                        <button type="button" onclick="updateGuest('children', 1)" id="childrenPlus">+</button>
+                                    </div>
+                                </div>
+                                <div class="guest-row">
+                                    <span>Phòng</span>
+                                    <div class="guest-controls">
+                                        <button type="button" onclick="updateGuest('rooms', -1)" id="roomsMinus">-</button>
+                                        <span id="roomsCount">1</span>
+                                        <button type="button" onclick="updateGuest('rooms', 1)" id="roomsPlus">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="search-form__submit">
+                        <i class="fas fa-search"></i> Tìm kiếm
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section class="section destinations">
+        <div class="container">
+            <div class="section__header">
+                <h2>Điểm đến phổ biến</h2>
+                <p>Khám phá những điểm đến được yêu thích nhất tại Việt Nam</p>
+            </div>
+            <div class="destinations__grid" id="destinationsGrid">
+                <!-- JS will populate -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMOTIONS / DEALS -->
+    <section class="section promotions">
+        <div class="container">
+            <div class="section__header">
+                <h2>Ưu đãi đặc biệt</h2>
+                <p>Những khuyến mãi hấp dẫn chỉ có tại eHotel.vn</p>
+            </div>
+            <div class="promotions__grid" id="promotionsGrid">
+                <!-- JS will populate -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED HOTELS -->
+    <section class="section featured">
+        <div class="container">
+            <div class="section__header">
+                <h2>Khách sạn nổi bật</h2>
+                <p>Những khách sạn được khách hàng đánh giá cao nhất</p>
+            </div>
+            <div class="featured__grid" id="featuredGrid">
+                <!-- JS will populate -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services">
+        <div class="container">
+            <div class="section__header">
+                <h2>Tại sao chọn eHotel.vn?</h2>
+                <p>Chúng tôi mang đến trải nghiệm đặt phòng tốt nhất cho bạn</p>
+            </div>
+            <div class="services__grid">
+                <div class="service-card">
+                    <div class="service-card__icon">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <h3>Giá tốt nhất</h3>
+                    <p>Cam kết hoàn tiền chênh lệch nếu bạn tìm thấy giá rẻ hơn ở nơi khác</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-card__icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Thanh toán an toàn</h3>
+                    <p>Bảo mật thông tin tuyệt đối với công nghệ mã hóa SSL 256-bit</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-card__icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Hỗ trợ 24/7</h3>
+                    <p>Đội ngũ hỗ trợ khách hàng luôn sẵn sàng giúp đỡ bạn mọi lúc</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-card__icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Đặt phòng dễ dàng</h3>
+                    <p>Quy trình đặt phòng nhanh chóng, đơn giản chỉ với vài cú nhấp chuột</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section__header">
+                <h2>Khách hàng nói gì về chúng tôi</h2>
+                <p>Những đánh giá chân thực từ khách hàng đã sử dụng dịch vụ</p>
+            </div>
+            <div class="testimonials__slider" id="testimonialsSlider">
+                <!-- JS will populate -->
+            </div>
+            <div class="testimonials__controls">
+                <button class="testimonial-btn" onclick="moveTestimonial(-1)"><i class="fas fa-chevron-left"></i></button>
+                <div class="testimonials__dots" id="testimonialDots"></div>
+                <button class="testimonial-btn" onclick="moveTestimonial(1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter__wrapper">
+                <div class="newsletter__content">
+                    <h2>Đăng ký nhận ưu đãi</h2>
+                    <p>Nhận thông tin khuyến mãi và ưu đãi đặc biệt qua email</p>
+                </div>
+                <form class="newsletter__form" id="newsletterForm">
+                    <input type="email" placeholder="Nhập email của bạn..." required>
+                    <button type="submit">Đăng ký</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__col">
+                    <div class="footer__brand">
+                        <i class="fas fa-hotel"></i>
+                        <span>eHotel.vn</span>
+                    </div>
+                    <p>eHotel.vn là nền tảng đặt phòng khách sạn trực tuyến hàng đầu Việt Nam, với hơn 10,000 khách sạn đối tác trên toàn quốc.</p>
+                    <div class="footer__social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <h4>Khám phá</h4>
+                    <ul>
+                        <li><a href="#">Khách sạn</a></li>
+                        <li><a href="#">Resort</a></li>
+                        <li><a href="#">Homestay</a></li>
+                        <li><a href="#">Villa</a></li>
+                        <li><a href="#">Tour du lịch</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4>Hỗ trợ</h4>
+                    <ul>
+                        <li><a href="#">Trung tâm trợ giúp</a></li>
+                        <li><a href="#">Chính sách hủy phòng</a></li>
+                        <li><a href="#">Điều khoản sử dụng</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Câu hỏi thường gặp</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4>Liên hệ</h4>
+                    <ul class="footer__contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Nguyễn Huệ, Quận 1, TP.HCM</li>
+                        <li><i class="fas fa-phone-alt"></i> 1900 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@ehotel.vn</li>
+                        <li><i class="fas fa-clock"></i> 24/7 tất cả các ngày</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 eHotel.vn. Tất cả quyền được bảo lưu.</p>
+                <div class="footer__payments">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-amazon-pay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

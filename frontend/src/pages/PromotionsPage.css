@@ -1,0 +1,66 @@
+.promotions-page {
+  padding-bottom: 60px;
+}
+
+.page-banner {
+  background: linear-gradient(135deg, var(--secondary), var(--gray-800));
+  color: var(--white);
+  padding: 60px 0;
+  text-align: center;
+}
+
+.page-banner h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.page-banner p {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.7);
+}
+
+.promotions-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.promotions-empty {
+  text-align: center;
+  padding: 80px 20px;
+  margin-top: 50px;
+}
+
+.promotions-empty i {
+  font-size: 4rem;
+  color: var(--gray-300);
+  margin-bottom: 20px;
+}
+
+.promotions-empty h3 {
+  font-size: 1.5rem;
+  color: var(--gray-600);
+  margin-bottom: 10px;
+}
+
+.promotions-empty p {
+  color: var(--gray-400);
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .page-banner {
+    padding: 40px 0;
+  }
+
+  .page-banner h1 {
+    font-size: 1.8rem;
+  }
+
+  .promotions-page__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
